@@ -1,0 +1,410 @@
+{
+  "datasets": [
+    {
+      "name": "a7b546cf",
+      "displayName": "Untitled dataset",
+      "queryLines": [
+        ""
+      ]
+    },
+    {
+      "name": "7156ab3e",
+      "displayName": "Sentiment Analysis",
+      "queryLines": [
+        "SELECT\r\n",
+        "  CASE\r\n",
+        "    WHEN prediction = 1 THEN 'Positive'\r\n",
+        "    ELSE 'Negative'\r\n",
+        "  END AS Sentiment,\r\n",
+        "  COUNT(*) AS Count\r\n",
+        "FROM\r\n",
+        "  workspace.default.tweet_sentiment\r\n",
+        "GROUP BY\r\n",
+        "  prediction"
+      ]
+    },
+    {
+      "name": "aafacc1f",
+      "displayName": "Classification Outcome Counts Summary Dataset",
+      "queryLines": [
+        "SELECT\r\n",
+        "    'True Positive' AS Category, 122000 AS Count\r\n",
+        "UNION ALL\r\n",
+        "SELECT\r\n",
+        "    'True Negative', 116000\r\n",
+        "UNION ALL\r\n",
+        "SELECT\r\n",
+        "    'False Positive', 44000\r\n",
+        "UNION ALL\r\n",
+        "SELECT\r\n",
+        "    'False Negative', 38000"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "129df113",
+      "displayName": "Untitled page",
+      "layout": [
+        {
+          "widget": {
+            "name": "tweet-sentiment-distribution",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "7156ab3e",
+                  "fields": [
+                    {
+                      "name": "Sentiment",
+                      "expression": "`Sentiment`"
+                    },
+                    {
+                      "name": "Count",
+                      "expression": "`Count`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "showTitle": true,
+                "headerAlignment": "center",
+                "title": "Tweet Sentiment Distribution"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Sentiment",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "Count",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            },
+            "specExtensions": {
+              "widgetBorderColor": {
+                "dark": "#D72F7B"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "796c1a88",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "7156ab3e",
+                  "fields": [
+                    {
+                      "name": "count(*)",
+                      "expression": "COUNT(`*`)"
+                    },
+                    {
+                      "name": "Sentiment",
+                      "expression": "`Sentiment`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "showTitle": false
+              },
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "count(*)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Sentiment",
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Negative",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 10
+                        }
+                      },
+                      {
+                        "value": "Positive",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 9
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 4,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "daf7a33a",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "aafacc1f",
+                  "fields": [
+                    {
+                      "name": "count(*)",
+                      "expression": "COUNT(`*`)"
+                    },
+                    {
+                      "name": "sum(Count)",
+                      "expression": "SUM(`Count`)"
+                    },
+                    {
+                      "name": "Category",
+                      "expression": "`Category`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "fields": [
+                    {
+                      "fieldName": "count(*)"
+                    },
+                    {
+                      "fieldName": "sum(Count)"
+                    }
+                  ]
+                },
+                "y": {
+                  "fieldName": "Category",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 4,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "t1",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "7156ab3e",
+                  "fields": [
+                    {
+                      "name": "sum(Count)",
+                      "expression": "SUM(`Count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "TOTAL TWEETS",
+                "headerAlignment": "center"
+              },
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(Count)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            },
+            "specExtensions": {
+              "widgetBackgroundColor": {
+                "dark": "#4A839B"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 0,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "t2",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "7156ab3e",
+                  "fields": [
+                    {
+                      "name": "sum(Count)",
+                      "expression": "SUM(`Count`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`Sentiment` IN ('Positive')"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "TOTAL POSITIVE TWEETS",
+                "headerAlignment": "center"
+              },
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(Count)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            },
+            "specExtensions": {
+              "widgetBackgroundColor": {
+                "dark": "#147640"
+              },
+              "widgetBorderColor": {
+                "dark": "#2E793B"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "neg",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "7156ab3e",
+                  "fields": [
+                    {
+                      "name": "sum(Count)",
+                      "expression": "SUM(`Count`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`Sentiment` IN ('Negative')"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "NEGITIVE TWEETS",
+                "headerAlignment": "center"
+              },
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(Count)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            },
+            "specExtensions": {
+              "widgetBackgroundColor": {
+                "dark": "#B71D1D"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 0,
+            "width": 4,
+            "height": 4
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
